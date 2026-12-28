@@ -72,6 +72,18 @@
   .entry-details li:last-child { margin-bottom: 0; }
   .entry-details a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); transition: border-color 0.2s ease; }
   .entry-details a:hover { border-color: var(--text); }
+  .entry-head { position: relative; }
+  .entry-head .entry-trigger { position: absolute; inset: 0; padding: 0; }
+  .entry-row { position: relative; display: flex; align-items: center; padding: 0.75rem 0; line-height: normal; pointer-events: none; }
+  .entry-icons { display: inline-flex; gap: 0.625rem; margin: -0.25rem 0.75rem -0.25rem 0; vertical-align: -0.1875rem; }
+  .entry-icons a { display: block; width: 16px; height: 16px; color: var(--text); pointer-events: auto; position: relative; transition: opacity 0.2s ease; }
+  .entry-icons a::after { content: ''; position: absolute; inset: -8px -5px; }
+  .entry-icons a:hover { opacity: 0.6; }
+  .entry-icons svg { display: block; width: 100%; height: 100%; }
+  .active-dot { display: inline-block; width: 7px; height: 7px; margin-left: 0.5rem; border-radius: 50%; background: #2f9e5f; vertical-align: 0.0625rem; }
+  [data-theme="dark"] .active-dot { background: #48d98f; }
+  .status-key { font-size: 0.6875rem; color: var(--secondary); letter-spacing: 0.02em; }
+  .status-key .active-dot { margin: 0 0.375rem 0 0; }
   .patent-list { list-style: none; padding: 0; }
   .patent-list li { font-size: 0.875rem; line-height: 1.5; color: var(--text); padding: 0.5rem 0; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--border); }
   .patent-list a { color: var(--text); text-decoration: none; position: relative; }
@@ -113,6 +125,9 @@
     .entry-left { flex-direction: column; gap: 0.0625rem; }
     .entry-date { font-size: 0.75rem; text-align: left; }
     .entry-chevron { display: none; }
+    .entry-icons { position: absolute; right: 0; top: 50%; transform: translateY(-50%); gap: 1.25rem; margin: 0; }
+    .entry-icons a { width: 20px; height: 20px; }
+    .entry-icons a::after { inset: -12px -10px; }
     .patent-list li { flex-direction: column; gap: 0; }
     .patent-year { text-align: left; }
     .theme-toggle { top: 1rem; right: 1rem; }
@@ -348,28 +363,58 @@
     <section>
       <div class="section-header">
         <div class="section-label">Projects &amp; Research</div>
-        <button class="section-toggle" data-section="lab">Show all</button>
+        <div class="section-controls">
+          <span class="status-key"><span class="active-dot" aria-hidden="true"></span>in progress</span>
+          <button class="section-toggle" data-section="lab">Show all</button>
+        </div>
       </div>
       <p class="section-sub">Research Homelab &mdash; DGX Spark, dual RTX 6000, Orin Nano + Pi edge &middot; k3s &middot; OPNsense</p>
       <div class="entry-list" data-accordion="lab">
 
         <div class="entry">
-          <button class="entry-trigger" aria-expanded="false">
-            <div class="entry-trigger-content">
-              <div class="entry-left">
-                <span class="entry-title">Chim-Chim</span>
-                <span class="entry-role">in progress</span>
+          <div class="entry-head">
+            <button class="entry-trigger" aria-expanded="false" aria-label="Antman, Vesuvius Challenge, in progress"></button>
+            <div class="entry-row">
+              <div class="entry-trigger-content">
+                <div class="entry-left">
+                  <span class="entry-title">Antman<span class="active-dot" role="img" aria-label="in progress" title="In progress"></span></span>
+                </div>
+                <span class="entry-date"><span class="entry-icons"><a href="https://antman.davidj.today" target="_blank" rel="noopener" title="antman.davidj.today" aria-label="antman.davidj.today"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.8" ry="6.4"/><path d="M1.6 8h12.8"/></svg></a></span>Vesuvius Challenge</span>
               </div>
-              <span class="entry-date">Robotics</span>
+              <span class="entry-chevron"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 6 8 10 12 6"/></svg></span>
             </div>
-            <span class="entry-chevron"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 6 8 10 12 6"/></svg></span>
-          </button>
+          </div>
           <div class="entry-body">
             <div class="entry-details">
               <ul>
-                <li>45-DOF animatronic of the Speed Racer chimp</li>
-                <li>Maya rig &rarr; URDF/USD &rarr; Isaac Sim RL &rarr; ONNX, C++17 real-time firmware</li>
-                <li>Sim-to-real puppeteering from a Steam Deck</li>
+                <li>Virtually unrolling papyrus scrolls burnt by Vesuvius in AD 79, from X-ray scans, for the <a href="https://scrollprize.org/prizes" target="_blank" rel="noopener">2027 prizes</a></li>
+                <li>Physics simulator crushes inked papyrus into training data with known ground truth</li>
+                <li>95 turns of one scroll counted and laid flat so far &mdash; a 6.1 m band, 7.5 mm tall</li>
+                <li>Break a real scroll in your browser, then watch it unroll</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <button class="entry-trigger" aria-expanded="false" aria-label="OSRS Academy, RL Agent Eval, in progress"></button>
+            <div class="entry-row">
+              <div class="entry-trigger-content">
+                <div class="entry-left">
+                  <span class="entry-title">OSRS Academy<span class="active-dot" role="img" aria-label="in progress" title="In progress"></span></span>
+                </div>
+                <span class="entry-date"><span class="entry-icons"><a href="https://github.com/DJuboor/osrs-academy" target="_blank" rel="noopener" title="OSRS Academy on GitHub" aria-label="OSRS Academy on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a><a href="https://osrs-academy.org" target="_blank" rel="noopener" title="osrs-academy.org" aria-label="osrs-academy.org"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.8" ry="6.4"/><path d="M1.6 8h12.8"/></svg></a></span>RL Agent Eval</span>
+              </div>
+              <span class="entry-chevron"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 6 8 10 12 6"/></svg></span>
+            </div>
+          </div>
+          <div class="entry-body">
+            <div class="entry-details">
+              <ul>
+                <li>Live 2009-era RuneScape world for people and AI agents (over MCP), built on 2009scape</li>
+                <li>Rust combat simulator &mdash; 450k duel steps/s on one core, checked against the full game engine</li>
+                <li>One 4M-parameter PPO policy plays 16 combat tasks, from duels to 20v20 &mdash; <a href="https://osrs-academy.org/rl" target="_blank" rel="noopener">weights released</a></li>
+                <li><a href="https://osrs-academy.org/bench" target="_blank" rel="noopener">OSRS Academy Bench</a> &mdash; coding agents get 30 minutes to write a bot, across 20 tasks</li>
               </ul>
             </div>
           </div>
@@ -378,7 +423,7 @@
           <button class="entry-trigger" aria-expanded="false">
             <div class="entry-trigger-content">
               <div class="entry-left">
-                <span class="entry-title">OpenAnnotate</span>
+                <span class="entry-title">OpenAnnotate<span class="active-dot" role="img" aria-label="in progress" title="In progress"></span></span>
               </div>
               <span class="entry-date">Open Source</span>
             </div>
@@ -397,7 +442,7 @@
           <button class="entry-trigger" aria-expanded="false">
             <div class="entry-trigger-content">
               <div class="entry-left">
-                <span class="entry-title">Clay Code</span>
+                <span class="entry-title">Clay Code<span class="active-dot" role="img" aria-label="in progress" title="In progress"></span></span>
               </div>
               <span class="entry-date">Agent Tooling</span>
             </div>
@@ -406,8 +451,29 @@
           <div class="entry-body">
             <div class="entry-details">
               <ul>
-                <li>Isometric virtual office for AI coding agents &mdash; tmux sessions rendered as characters</li>
-                <li>Three.js + FastAPI/WebSockets, live agent state detection, in-scene terminals</li>
+                <li>Mac and iPhone app where your projects are clay houses and your coding agents live in them</li>
+                <li>Runs Claude Code, Codex and Antigravity on separate branches, gated by your own checks</li>
+                <li>SwiftUI, custom Metal engine, Python daemon, and a relay that can't read what it carries</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="entry">
+          <button class="entry-trigger" aria-expanded="false">
+            <div class="entry-trigger-content">
+              <div class="entry-left">
+                <span class="entry-title">Chim-Chim</span>
+              </div>
+              <span class="entry-date">Robotics</span>
+            </div>
+            <span class="entry-chevron"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 6 8 10 12 6"/></svg></span>
+          </button>
+          <div class="entry-body">
+            <div class="entry-details">
+              <ul>
+                <li>45-DOF animatronic of the Speed Racer chimp</li>
+                <li>Maya rig &rarr; URDF/USD &rarr; Isaac Sim RL &rarr; ONNX, C++17 real-time firmware</li>
+                <li>Sim-to-real puppeteering from a Steam Deck</li>
               </ul>
             </div>
           </div>
